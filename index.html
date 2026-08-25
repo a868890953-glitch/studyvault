@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>StudyVault — Study Smarter, Score Better</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#f6f8fc;
+    color:#172033;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:rgba(255,255,255,.95);
+    border-bottom:1px solid #e5e7eb;
+    padding:16px 6%;
+}
+
+.nav{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-size:25px;
+    font-weight:800;
+    color:#4f46e5;
+}
+
+.logo span{
+    color:#111827;
+}
+
+nav a{
+    text-decoration:none;
+    color:#374151;
+    margin-left:25px;
+    font-weight:600;
+}
+
+nav a:hover{
+    color:#4f46e5;
+}
+
+.hero{
+    background:linear-gradient(135deg,#eef2ff,#ffffff);
+    padding:90px 6%;
+    text-align:center;
+}
+
+.hero h1{
+    font-size:clamp(40px,7vw,72px);
+    line-height:1.05;
+    margin-bottom:20px;
+}
+
+.hero h1 span{
+    color:#4f46e5;
+}
+
+.hero p{
+    max-width:700px;
+    margin:auto;
+    color:#64748b;
+    font-size:18px;
+    line-height:1.7;
+}
+
+.search{
+    max-width:650px;
+    margin:35px auto 0;
+    display:flex;
+    background:white;
+    padding:7px;
+    border-radius:15px;
+    box-shadow:0 15px 40px rgba(15,23,42,.10);
+}
+
+.search input{
+    flex:1;
+    border:0;
+    outline:0;
+    padding:16px;
+    font-size:16px;
+}
+
+.search button{
+    border:0;
+    background:#4f46e5;
+    color:white;
+    padding:0 25px;
+    border-radius:11px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+section{
+    max-width:1200px;
+    margin:auto;
+    padding:70px 6%;
+}
+
+.section-title{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.section-title h2{
+    font-size:35px;
+    margin-bottom:10px;
+}
+
+.section-title p{
+    color:#64748b;
+}
+
+.cards{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:20px;
+}
+
+.card{
+    background:white;
+    border:1px solid #e5e7eb;
+    border-radius:20px;
+    padding:28px;
+    transition:.25s;
+    cursor:pointer;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 15px 35px rgba(15,23,42,.10);
+    border-color:#c7d2fe;
+}
+
+.icon{
+    width:55px;
+    height:55px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#eef2ff;
+    border-radius:15px;
+    font-size:25px;
+    margin-bottom:18px;
+}
+
+.card h3{
+    margin-bottom:8px;
+}
+
+.card p{
+    color:#64748b;
+    line-height:1.5;
+    font-size:14px;
+}
+
+.subjects{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.subject{
+    padding:22px;
+    background:white;
+    border-radius:16px;
+    border:1px solid #e5e7eb;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.subject:hover{
+    background:#4f46e5;
+    color:white;
+}
+
+.features{
+    background:#111827;
+    color:white;
+    max-width:none;
+    padding-left:8%;
+    padding-right:8%;
+}
+
+.feature-grid{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.feature{
+    background:#1f2937;
+    padding:30px;
+    border-radius:20px;
+}
+
+.feature p{
+    color:#cbd5e1;
+    margin-top:10px;
+    line-height:1.6;
+}
+
+footer{
+    background:#0b1120;
+    color:#94a3b8;
+    text-align:center;
+    padding:30px;
+}
+
+footer strong{
+    color:white;
+}
+
+@media(max-width:800px){
+
+    nav{
+        display:none;
+    }
+
+    .cards,
+    .subjects{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:500px){
+
+    .hero{
+        padding:60px 5%;
+    }
+
+    .search{
+        flex-direction:column;
+        gap:8px;
+    }
+
+    .search button{
+        padding:15px;
+    }
+
+    .cards,
+    .subjects{
+        grid-template-columns:1fr;
+    }
+
+    section{
+        padding:50px 5%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="nav">
+
+<div class="logo">
+Study<span>Vault</span>
+</div>
+
+<nav>
+<a href="#home">Home</a>
+<a href="#classes">Classes</a>
+<a href="#subjects">Subjects</a>
+<a href="#features">Features</a>
+</nav>
+
+</div>
+</header>
+
+
+<main id="home">
+
+<section class="hero">
+
+<h1>
+Study Smarter.<br>
+<span>Score Better.</span>
+</h1>
+
+<p>
+Complete notes, important questions, chapter summaries,
+MCQs and exam preparation material — all in one place.
+</p>
+
+<div class="search">
+<input id="searchInput" type="text"
+placeholder="Search notes, chapters, subjects...">
+
+<button onclick="searchNotes()">Search</button>
+</div>
+
+</section>
+
+
+<section id="classes">
+
+<div class="section-title">
+<h2>Choose Your Class</h2>
+<p>Select your class and start studying.</p>
+</div>
+
+<div class="cards">
+
+<div class="card" onclick="openClass('Class 9')">
+<div class="icon">📚</div>
+<h3>Class 9</h3>
+<p>Notes, questions and revision material.</p>
+</div>
+
+<div class="card" onclick="openClass('Class 10')">
+<div class="icon">🎯</div>
+<h3>Class 10</h3>
+<p>Board preparation and important questions.</p>
+</div>
+
+<div class="card" onclick="openClass('Class 11')">
+<div class="icon">📖</div>
+<h3>Class 11</h3>
+<p>Complete subject-wise study material.</p>
+</div>
+
+<div class="card" onclick="openClass('Class 12')">
+<div class="icon">🏆</div>
+<h3>Class 12</h3>
+<p>Exam-focused notes and revision.</p>
+</div>
+
+</div>
+</section>
+
+
+<section id="subjects">
+
+<div class="section-title">
+<h2>Popular Subjects</h2>
+<p>Explore your favourite subjects.</p>
+</div>
+
+<div class="subjects">
+
+<div class="subject" onclick="showSubject('English')">📘 English</div>
+<div class="subject" onclick="showSubject('Hindi')">📕 Hindi</div>
+<div class="subject" onclick="showSubject('Mathematics')">📐 Mathematics</div>
+<div class="subject" onclick="showSubject('Science')">🔬 Science</div>
+<div class="subject" onclick="showSubject('Physics')">⚡ Physics</div>
+<div class="subject" onclick="showSubject('Chemistry')">🧪 Chemistry</div>
+<div class="subject" onclick="showSubject('Biology')">🧬 Biology</div>
+<div class="subject" onclick="showSubject('Political Science')">🌍 Political Science</div>
+
+</div>
+</section>
+
+
+<section class="features" id="features">
+
+<div class="section-title">
+<h2>Everything You Need</h2>
+<p style="color:#94a3b8;">
+A complete study companion for your exams.
+</p>
+</div>
+
+<div class="feature-grid">
+
+<div class="feature">
+<h3>📝 Complete Notes</h3>
+<p>
+Chapter-wise notes written in a simple and
+exam-friendly format.
+</p>
+</div>
+
+<div class="feature">
+<h3>❓ Important Questions</h3>
+<p>
+Find important short-answer and long-answer
+questions for revision.
+</p>
+</div>
+
+<div class="feature">
+<h3>✅ MCQ Practice</h3>
+<p>
+Practice objective questions and test your
+chapter knowledge.
+</p>
+</div>
+
+<div class="feature">
+<h3>🔥 Exam Preparation</h3>
+<p>
+Focus on important topics and prepare smarter
+before examinations.
+</p>
+</div>
+
+<div class="feature">
+<h3>🔍 Easy Search</h3>
+<p>
+Quickly find chapters, subjects and study
+material.
+</p>
+</div>
+
+<div class="feature">
+<h3>📱 Mobile Friendly</h3>
+<p>
+StudyVault works smoothly on mobile,
+tablet and computer.
+</p>
+</div>
+
+</div>
+</section>
+
+</main>
+
+
+<footer>
+<p>
+© 2026 <strong>StudyVault</strong> — Study Smarter, Score Better.
+</p>
+</footer>
+
+
+<script>
+
+function openClass(className){
+    alert(
+        className +
+        " section selected! Notes and chapters will be added here."
+    );
+}
+
+function showSubject(subject){
+    alert(
+        subject +
+        " selected! Chapter-wise notes will be available here."
+    );
+}
+
+function searchNotes(){
+
+    const input =
+        document.getElementById("searchInput").value.trim();
+
+    if(input === ""){
+        alert("Please enter something to search.");
+        return;
+    }
+
+    alert(
+        'Searching StudyVault for: "' +
+        input +
+        '"'
+    );
+}
+
+</script>
+
+</body>
+</html>
